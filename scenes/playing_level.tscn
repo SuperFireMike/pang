@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dh8rkd5e5utm7"]
+
+[ext_resource type="Texture2D" uid="uid://bdydlneb6ht1" path="res://graphics/black_backround.png" id="1_bxsb4"]
+[ext_resource type="Script" uid="uid://dictnh1tbrff1" path="res://scenes/playing_level.gd" id="1_deq2r"]
+[ext_resource type="PackedScene" uid="uid://773fvbsc2fdy" path="res://scenes/player.tscn" id="2_jfmae"]
+[ext_resource type="PackedScene" uid="uid://bx8m8oipcgaui" path="res://scenes/wall.tscn" id="4_1aagl"]
+[ext_resource type="PackedScene" uid="uid://bsxywklaee3hh" path="res://scenes/ball.tscn" id="4_xpr7k"]
+[ext_resource type="PackedScene" uid="uid://b263cheyfr2e6" path="res://scenes/goal.tscn" id="5_mvix0"]
+[ext_resource type="PackedScene" uid="uid://dkhye6fynssbo" path="res://scenes/score.tscn" id="7_rft0t"]
+
+[node name="PlayingLevel" type="Node2D" unique_id=840823131]
+script = ExtResource("1_deq2r")
+
+[node name="Backround" type="Sprite2D" parent="." unique_id=775773542]
+position = Vector2(866.99994, 495)
+scale = Vector2(75.124985, 44.75)
+texture = ExtResource("1_bxsb4")
+
+[node name="Objects" type="Node2D" parent="." unique_id=188550481]
+
+[node name="P1" parent="Objects" unique_id=717535107 instance=ExtResource("2_jfmae")]
+position = Vector2(247, 511)
+
+[node name="P2" parent="Objects" unique_id=363508512 instance=ExtResource("2_jfmae")]
+position = Vector2(1707, 523)
+
+[node name="Ball" parent="Objects" unique_id=2112556906 instance=ExtResource("4_xpr7k")]
+position = Vector2(920, 517)
+
+[node name="Barriers" type="Node2D" parent="." unique_id=723354704]
+
+[node name="wall" parent="Barriers" unique_id=2117705776 instance=ExtResource("4_1aagl")]
+position = Vector2(0, -10)
+
+[node name="wall2" parent="Barriers" unique_id=935720014 instance=ExtResource("4_1aagl")]
+position = Vector2(-6, 1090)
+
+[node name="Goal1" parent="Barriers" unique_id=645884622 instance=ExtResource("5_mvix0")]
+position = Vector2(-7, 0)
+
+[node name="Goal2" parent="Barriers" unique_id=1147093867 instance=ExtResource("5_mvix0")]
+position = Vector2(1928, -2)
+
+[node name="Overlay" type="Node2D" parent="." unique_id=1537288745]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Overlay" unique_id=2088388421]
+
+[node name="Score" parent="Overlay/CanvasLayer" unique_id=1415352446 instance=ExtResource("7_rft0t")]
+
+[connection signal="body_entered" from="Barriers/Goal1" to="." method="_on_goal_1_body_entered"]
+[connection signal="body_entered" from="Barriers/Goal2" to="." method="_on_goal_2_body_entered"]
