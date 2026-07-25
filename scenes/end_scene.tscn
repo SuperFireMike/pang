@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://d8ihpbjm072q"]
+
+[ext_resource type="Script" uid="uid://cng7ihiut6dft" path="res://scenes/end_scene.gd" id="1_85q8e"]
+[ext_resource type="Texture2D" uid="uid://bdydlneb6ht1" path="res://graphics/black_backround.png" id="1_s7dif"]
+[ext_resource type="PackedScene" uid="uid://dkhye6fynssbo" path="res://scenes/score.tscn" id="2_85q8e"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7oc0d"]
+font_size = 120
+
+[node name="EndScene" type="Node2D" unique_id=579474948]
+script = ExtResource("1_85q8e")
+
+[node name="Backround" type="Sprite2D" parent="." unique_id=53106414]
+position = Vector2(866.99994, 495)
+scale = Vector2(75.124985, 44.75)
+texture = ExtResource("1_s7dif")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1753003974]
+
+[node name="Score" parent="CanvasLayer" unique_id=1415352446 instance=ExtResource("2_85q8e")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -240.0
+offset_bottom = -240.0
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1897955429]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -254.0
+offset_top = -228.5
+offset_right = 254.0
+offset_bottom = -63.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+text = "P1 WON!"
+label_settings = SubResource("LabelSettings_7oc0d")
+horizontal_alignment = 1

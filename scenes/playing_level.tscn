@@ -47,5 +47,11 @@ position = Vector2(1928, -2)
 
 [node name="Score" parent="Overlay/CanvasLayer" unique_id=1415352446 instance=ExtResource("7_rft0t")]
 
+[node name="Timers" type="Node" parent="." unique_id=1207075715]
+
+[node name="GoalPause" type="Timer" parent="Timers" unique_id=1895681524]
+wait_time = 0.6
+one_shot = true
+
 [connection signal="body_entered" from="Barriers/Goal1" to="." method="_on_goal_1_body_entered"]
 [connection signal="body_entered" from="Barriers/Goal2" to="." method="_on_goal_2_body_entered"]

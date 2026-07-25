@@ -92,7 +92,7 @@ offset_right = 290.5
 offset_bottom = 224.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "PRESS ANY KEY"
+text = "PRESS SPACE"
 label_settings = SubResource("LabelSettings_y0r1h")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=691197829]
